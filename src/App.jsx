@@ -22,9 +22,9 @@ import Footer from "./components/layout/Footer";
 import { HelpCenterPage } from "./pages/HelpCenterPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ResetPasswordPage } from "./pages/ResetPasswordPage";
-import { UseCasesPage } from "./pages/UseCasesPage";
 import { VerifyResetPage } from "./pages/VerifyResetPage";
 import { useAuth } from "./context/AuthContext";
+import { Error404 } from "./pages/ErrorPage";
 
 function App() {
   const { token } = useAuth();
@@ -40,6 +40,7 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/help" element={<HelpCenterPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="*" element={<Error404 />} />
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/payment-select" element={<PaymentSelectPage />} />
@@ -57,7 +58,6 @@ function App() {
         {
           token ? <Route path="/dashboard" element={<DashboardPage />} /> : <Route path="/login" element={<LoginPage />} />
         }
-        <Route path="/use-cases" element={<UseCasesPage />} />
         <Route path="/verify-reset" element={<VerifyResetPage />} />
       </Routes>
       <Footer />

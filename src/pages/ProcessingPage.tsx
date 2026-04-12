@@ -1,63 +1,89 @@
-import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { FileCheck } from 'lucide-react';
-import { LoadingSpinner } from '../components/ui/LoadingSpinner';
-import { analyzeDocument } from '../utils/mockApi';
-import type { AnalysisResponse } from '../types';
+import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { LoadingSpinner } from "../components/ui/LoadingSpinner";
 
 const processingMessages = [
-  'Reading document...',
-  'Analyzing content...',
-  'Finding risky clauses...',
-  'Checking terms and conditions...',
-  'Preparing simple summary...',
-  'Almost ready...',
+  "Reading document...",
+  "Extracting text from PDF...",
+  "Understanding agreement...",
+  "Analyzing important clauses...",
+  "Preparing summary...",
+  "Almost ready...",
 ];
 
 export const ProcessingPage = () => {
   const [messageIndex, setMessageIndex] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
-  const file = location.state?.file as File | undefined;
+
+  const queryParams = new URLSearchParams(location.search);
+  const formId = queryParams.get("id");
 
   useEffect(() => {
-    if (!file) {
-      navigate('/upload');
+    if (!formId) {
+      navigate("/upload");
       return;
     }
 
+    let isMounted = true;
+
+    /* 🔁 Animated message interval */
     const messageInterval = setInterval(() => {
       setMessageIndex((prev) => (prev + 1) % processingMessages.length);
-    }, 500);
+    }, 1200);
 
-    const analyzeDoc = async () => {
+    /* 🔁 Polling interval */
+    const pollingInterval = setInterval(async () => {
       try {
-        const result: AnalysisResponse = await analyzeDocument(file.name);
-        navigate('/result', { state: { result, fileName: file.name } });
-      } catch (error) {
-        console.error('Analysis failed:', error);
-        navigate('/upload');
-      }
-    };
+        const token = localStorage.getItem("token");
 
-    analyzeDoc();
+        const res = await fetch(
+          `http://localhost:5000/api/form/${formId}/status`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (!res.ok) {
+          console.log("Status API error:", res.status);
+          return;
+        }
+
+        const data = await res.json();
+
+        console.log("Current Status:", data.status);
+
+        /* ✅ Final condition */
+        if (data.status === "ai_done" && isMounted) {
+          clearInterval(pollingInterval);
+          clearInterval(messageInterval);
+          navigate(`/result?id=${formId}`);
+        }
+
+        /* ❌ If failed */
+        if (data.status === "failed") {
+          clearInterval(pollingInterval);
+          clearInterval(messageInterval);
+          alert("Processing failed");
+        }
+
+      } catch (err) {
+        console.error("Polling error:", err);
+        // ❌ Don't redirect to upload here
+      }
+    }, 3000);
 
     return () => {
+      isMounted = false;
       clearInterval(messageInterval);
+      clearInterval(pollingInterval);
     };
-  }, [file, navigate]);
+  }, [formId, navigate]);
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-      <nav className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center space-x-2">
-            <FileCheck className="w-8 h-8 text-blue-600" />
-            <span className="text-xl font-bold text-gray-900">Agreement Checker AI</span>
-          </div>
-        </div>
-      </nav>
-
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center">
           <div className="mb-8">
@@ -77,15 +103,23 @@ export const ProcessingPage = () => {
           <div className="bg-white rounded-xl shadow-md p-8 mb-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">Document uploaded</span>
+                <span className="text-sm text-gray-600">
+                  Document uploaded
+                </span>
                 <span className="text-green-600">✓</span>
               </div>
+
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-600">AI analysis in progress</span>
+                <span className="text-sm text-gray-600">
+                  AI analysis in progress
+                </span>
                 <LoadingSpinner size="sm" />
               </div>
+
               <div className="flex items-center justify-between">
-                <span className="text-sm text-gray-400">Generating report</span>
+                <span className="text-sm text-gray-400">
+                  Generating report
+                </span>
                 <span className="text-gray-400">⋯</span>
               </div>
             </div>

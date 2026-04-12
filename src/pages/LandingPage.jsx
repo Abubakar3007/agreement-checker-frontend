@@ -6,10 +6,9 @@ import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { useNavigate } from "react-router-dom";
 
-
 export const LandingPage = () => {
   const { t } = useTranslation();
-  const points = t("landing.trust.points", { returnObjects: true });
+  const points = t("landing.whyPeople.points", { returnObjects: true });
 
   const faqs = t("landing.faq.items", { returnObjects: true });
   const [openIndex, setOpenIndex] = useState(null);
@@ -40,9 +39,10 @@ export const LandingPage = () => {
             <h1 className="mb-6 text-5xl font-bold leading-tight text-gray-900">
               {t('landing.hero.title')}
             </h1>
-            <p className="mb-8 text-xl text-gray-600">
+            <p className="mb-3 text-xl text-gray-600">
               {t('landing.hero.subtitle')}
             </p>
+            <p className="text-base text-gray-500 mb-8">{t('landing.hero.disclaimer')}</p>
             <Link to="/upload">
               <Button size="lg" className="px-8 py-4 text-lg">
                 {t('landing.hero.cta')}
@@ -96,23 +96,25 @@ export const LandingPage = () => {
             </p>
           </Card>
         </div>
+
+        <p className="mt-8 text-center">{t('landing.howItWorks.disclaimer')}</p>
       </section>
 
       <section className="py-20 bg-muted/30">
         <div className="container max-w-4xl mx-auto text-center">
           <div className="flex justify-center mb-4">
-            <ShieldCheck className="w-10 h-10 text-primary" />
+            <ShieldCheck className="w-10 h-10 text-blue-600" />
           </div>
 
           <h2 className="mb-12 text-2xl font-bold md:text-3xl">
-            {t("landing.trust.title")}
+            {t("landing.whyPeople.title")}
           </h2>
 
           <div className="grid gap-4 text-left md:grid-cols-2">
             {points.map((point, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-3 p-4 shadow-sm rounded-xl bg-background"
+                className="flex items-center gap-3 p-4 shadow-sm rounded-xl bg-white"
               >
                 <CheckCircle className="w-5 h-5 mt-1 text-success" />
                 <p className="text-sm text-muted-foreground">{point}</p>
@@ -122,7 +124,7 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
+      <section className="py-20 bg-gray-50">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <h2 className="mb-12 text-3xl font-bold text-center text-gray-900">
             {t('landing.useCases.title')}
@@ -164,6 +166,7 @@ export const LandingPage = () => {
               </p>
             </Card>
           </div>
+          <p className="mt-8 text-center">{t('landing.useCases.disclaimer')}</p>
         </div>
       </section>
 
@@ -224,7 +227,7 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      <section className="px-4 py-16 mx-auto max-w-7xl sm:px-6 lg:px-8">
+      <section className="px-4 py-20 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <Card className="border-2 border-blue-200 bg-blue-50">
           <div className="flex items-start space-x-4">
             <div className="flex-shrink-0 p-3 bg-blue-100 rounded-full">
@@ -237,9 +240,10 @@ export const LandingPage = () => {
               <p className="mb-4 text-gray-700">
                 {t('landing.disclaimer.description')}
               </p>
-              <p className="text-gray-700">
+              <p className="text-gray-700 mb-4">
                 {t('landing.disclaimer.footer')}
               </p>
+              <p className="text-gray-700">{t('landing.disclaimer.ai')}</p>
             </div>
           </div>
         </Card>

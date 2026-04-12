@@ -4,6 +4,7 @@ import { FileCheck, Lock, ArrowLeft } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { useAuth } from "../context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 export const ResetPasswordPage = () => {
   const [newPassword, setNewPassword] = useState("");
@@ -11,9 +12,8 @@ export const ResetPasswordPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
- const { token } = useParams();
-console.log("RESET TOKEN:", token);
-
+  const { token } = useParams();
+  const { t } = useTranslation();
 
   const { resetPassword } = useAuth();
 
@@ -44,18 +44,11 @@ console.log("RESET TOKEN:", token);
 
         {/* Header */}
         <div className="mb-8 text-center">
-          <Link to="/" className="inline-flex items-center mb-6 space-x-2">
-            <FileCheck className="w-10 h-10 text-blue-600" />
-            <span className="text-2xl font-bold text-gray-900">
-              Agreement Checker AI
-            </span>
-          </Link>
-
           <h1 className="mb-2 text-3xl font-bold text-gray-900">
-            Create New Password
+            {t("reset.title")}
           </h1>
           <p className="text-gray-600">
-            Choose a strong password to secure your account
+            {t("reset.subtitle")}
           </p>
         </div>
 
@@ -63,13 +56,13 @@ console.log("RESET TOKEN:", token);
           {success ? (
             <div className="py-6 text-center">
               <h2 className="mb-2 text-xl font-semibold text-gray-900">
-                Password Reset Successful 🎉
+                {t('reset.success.title')}
               </h2>
               <p className="mb-6 text-gray-600">
-                You can now log in with your new password
+                {t('reset.success.subtitle')}
               </p>
               <Link to="/login">
-                <Button fullWidth>Go to Login</Button>
+                <Button>{t('reset.success.button')}</Button>
               </Link>
             </div>
           ) : (
@@ -83,7 +76,7 @@ console.log("RESET TOKEN:", token);
               {/* New Password */}
               <div>
                 <label className="block mb-2 text-sm font-medium text-gray-700">
-                  New Password
+                  {t('reset.passwordLabel')}
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -94,7 +87,7 @@ console.log("RESET TOKEN:", token);
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     className="block w-full py-2 pl-10 pr-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Enter new password"
+                    placeholder={t('reset.passwordPlaceholder')}
                     required
                   />
                 </div>
@@ -103,7 +96,7 @@ console.log("RESET TOKEN:", token);
               {/* Confirm Password */}
               <div>
                 <label className="block mb-2 text-sm font-medium text-gray-700">
-                  Confirm Password
+                  {t('reset.confirmPasswordLabel')}
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -114,14 +107,14 @@ console.log("RESET TOKEN:", token);
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className="block w-full py-2 pl-10 pr-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Confirm new password"
+                    placeholder={t('reset.confirmPasswordPlaceholder')}
                     required
                   />
                 </div>
               </div>
 
               <Button type="submit" size="lg" fullWidth disabled={loading}>
-                {loading ? "Resetting..." : "Reset Password"}
+                {loading ? t('reset.reseting') : t('reset.button')}
               </Button>
 
               <Link
@@ -129,7 +122,7 @@ console.log("RESET TOKEN:", token);
                 className="flex items-center justify-center text-sm text-blue-600 hover:underline"
               >
                 <ArrowLeft className="w-4 h-4 mr-1" />
-                Back to Login
+                {t('forgot.backToLogin')}
               </Link>
             </form>
           )}

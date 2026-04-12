@@ -14,7 +14,8 @@
     "next": "Next",
     "loading": "Loading...",
     "error": "Error",
-    "success": "Success"
+    "success": "Success",
+    "somethingWrong": "Something went wrong. Please try again."
   },
   "nav": {
     "home": "Home",
@@ -28,25 +29,36 @@
   },
   "landing": {
     "hero": {
-      "title": "Sign any agreement with confidence",
-      "subtitle": "Upload your document and understand risks in 2 minutes. Get clear, simple explanations of loan papers, rental agreements, and job offers before signing.",
+      "title": "Understand agreements before you sign",
+      "subtitle": "Upload your document and get insights into potential risks in minutes. Get clear, easy-to-understand explanations of loan papers, rental agreements, and job offers before signing.",
+      "disclaimer": "AI-powered analysis. Results may not be 100% accurate.",
       "cta": "Upload Document",
-      "features": "Free to use • No signup required • 100% secure"
+      "features": "Free analysis • No signup required • Your data stays private"
     },
     "howItWorks": {
       "title": "How it works",
       "step1": {
         "title": "1. Upload Document",
-        "description": "Upload your PDF or image file. Supports loan agreements, rental contracts, and job offers."
+        "description": "Upload your PDF or image file. Supports common documents like loan agreements, rental contracts, and job offers"
       },
       "step2": {
         "title": "2. AI Analysis",
-        "description": "Our AI reads the document and identifies important clauses and potential risks in under 2 minutes."
+        "description": "Analyzes the document and highlights important clauses and potential risks in minutes"
       },
       "step3": {
         "title": "3. Get Clear Summary",
-        "description": "Receive a simple summary with risk highlights and recommendations in easy-to-understand language."
-      }
+        "description": "Receive a simple summary with key highlights and general suggestions"
+      },
+      "disclaimer": "AI-based analysis. Results may not be 100% accurate and are for informational purposes only."
+    },
+    "whyPeople": {
+      "title": "Why people trust Agreement Checker AI",
+      "points": [
+        "Built to explain agreements in simple language",
+        "Focused on awareness, not replacing lawyers",
+        "Designed for everyday people, not legal experts",
+        "Your data is processed securely with a privacy-first approach"
+      ]
     },
     "trust": {
       "title": "Why people trust Agreement Checker AI",
@@ -61,27 +73,36 @@
       "title": "Perfect for these documents",
       "loan": {
         "title": "Loan Agreement",
-        "description": "Understand interest rates, penalties, hidden charges, and repayment terms before taking a loan."
+        "description": "Helps you understand interest rates, penalties, hidden charges, and repayment terms before taking a loan."
       },
       "rental": {
         "title": "Rental Agreement",
-        "description": "Check security deposit, maintenance charges, notice period, and termination clauses clearly."
+        "description": "Review key terms like security deposit, maintenance charges, notice period, and termination clauses more clearly."
       },
       "job": {
         "title": "Job Offer Letter",
-        "description": "Review salary structure, notice period, bond amount, and non-compete clauses before accepting."
-      }
+        "description": "Get insights into salary structure, notice period, bond amount, and non-compete clauses before accepting."
+      },
+      "disclaimer": "Insights are AI-generated and for informational purposes only."
     },
     "faq": {
       "title": "Frequently asked questions",
       "items": [
         {
           "q": "Is this legal advice?",
-          "a": "No. Agreement Checker AI provides informational insights only and should not be considered legal advice."
+          "a": "No. Agreement Checker AI provides informational insights only and does not constitute legal advice. Always consult a qualified lawyer before making any legal decisions."
         },
         {
           "q": "Is my document stored or shared?",
-          "a": "No. Your document is processed securely and is not shared with third parties."
+          "a": "Your document is processed securely for analysis. We do not share your documents with third parties."
+        },
+        {
+          "q": "How accurate is the AI analysis?",
+          "a": "The analysis is AI-generated and intended for general understanding. It may not be 100% accurate and could miss certain details. Always verify important information with a qualified professional."
+        },
+        {
+          "q": "Can I rely on this before signing a contract?",
+          "a": "This tool is designed to help you understand documents better, but you should not rely on it as a substitute for professional legal advice. You are responsible for any decisions you make."
         },
         {
           "q": "What file formats are supported?",
@@ -105,16 +126,18 @@
     "disclaimer": {
       "title": "Important: This is NOT legal advice",
       "description": "Agreement Checker AI is an informational tool designed to help you understand documents better. The analysis is for awareness purposes only and should not be considered legal advice.",
-      "footer": "For legal matters, please consult a qualified lawyer. We prioritize your privacy — your data is secure and never shared."
+      "footer": "For legal matters, please consult a qualified lawyer. Your data is processed securely and not shared with third parties.",
+      "ai": "AI-generated insights may not be 100% accurate and could miss certain details."
     },
     "finalCta": {
       "title": "Understand before you sign",
-      "subtitle": "Upload your agreement and get clarity in minutes. No pressure. No commitment.",
+      "subtitle": "Upload your agreement and get insights in minutes. No pressure. No commitment.",
       "cta": "Upload Document"
     }
   },
   "upload": {
-    "title": "Upload Your Form",
+    "backToHome": "Back to home",
+    "title": "Upload Your Document",
     "subtitle": "Upload a PDF or image — AI will explain it",
     "credits": "Credits remaining: {{count}}",
     "drop": {
@@ -131,9 +154,23 @@
     },
     "cta": {
       "explain": "Explain Now",
-      "login": "Login to Continue"
+      "login": "Login to Analyze Document"
     },
-    "secureNote": "Your file is secure. It will only be used for explanation.",
+    "nextSteps": {
+      "title": "What happens next?",
+      "points": [
+        "Our AI will analyze your document in a few minutes",
+        "You'll receive a simple summary with key highlights",
+        "Get general insights and suggestions before signing",
+        "Your document is processed securely and not shared with third parties"
+      ]
+    },
+    "uploadAgreement": {
+      "text": "By uploading, you agree to our",
+      "and": "and",
+      "link1": "Terms of Service",
+      "link2": "Privacy Policy"
+    },
     "errors": {
       "invalidType": "Only PDF or image files (JPG, PNG) are allowed",
       "fileTooLarge": "File size must be less than 10MB",
@@ -143,7 +180,10 @@
       "noCreditsDesc": "You don’t have enough credits. Please upgrade your plan.",
       "invalidFileTitle": "Invalid File",
       "retry": "Try Again"
-    }
+    },
+    "responsible": "You are responsible for any decisions made based on the analysis.",
+    "agree": "I agree to the",
+    "disclaimer": "This tool provides informational insights only and does not constitute legal advice. AI-generated analysis may not be 100% accurate and could miss certain details. Always consult a qualified lawyer before making legal decisions."
   },
   "processing": {
     "title": "Analyzing Your Document",
@@ -169,14 +209,14 @@
       "mediumRisk": "Medium Risk",
       "unsafe": "Unsafe"
     },
-    "riskScore": "Risk Score",
+    "riskScore": "Estimated Risk Score:",
     "summary": "Document Summary",
     "recommendation": {
       "title": "Our Recommendation"
     },
     "disclaimer": {
       "title": "Important Disclaimer",
-      "text": "This analysis is for informational purposes only and does not constitute legal advice. Always consult a qualified lawyer for legal matters. Agreement Checker AI is not responsible for any decisions made based on this analysis."
+      "text": "⚠️ This analysis is for informational purposes only and does not constitute legal advice. The results are AI-generated estimates and may not be complete or accurate. Please consult a qualified lawyer before making any legal decisions."
     },
     "actions": {
       "copy": "Copy Summary",
@@ -184,7 +224,9 @@
       "download": "Download Report",
       "another": "Analyze Another Document"
     },
-    "support": "Need help understanding something?"
+    "support": "Need help understanding something?",
+    "supportLink":"Contact our support team",
+    "empty": "No analysis available"
   },
   "auth": {
     "login": {
@@ -194,46 +236,87 @@
       "password": "Password",
       "remember": "Remember me",
       "forgot": "Forgot password?",
-      "button": "Sign In",
+      "button": "Sign In to Continue",
       "signing": "Signing in...",
-      "noAccount": "Don't have an account?"
+      "dontHaveAccount": "Don't have an account?",
+      "signUp": "Sign Up",
+      "disclaimer": "By continuing, you agree to our",
+      "disclaimer2": "🔒 Your data is encrypted and securely processed"
     },
     "signup": {
       "title": "Create Account",
       "subtitle": "Start analyzing your documents today",
+      "name": "Full Name",
+      "namePlaceholder": "Your Full Name",
       "email": "Email Address",
       "password": "Password",
       "confirmPassword": "Confirm Password",
       "passwordHint": "At least 6 characters",
       "terms": "I accept the",
-      "button": "Create Account",
+      "and": "and",
+      "button": "Create Account & Continue",
       "creating": "Creating account...",
-      "hasAccount": "Already have an account?"
+      "signIn": "Sign in",
+      "hasAccount": "Already have an account?",
+      "age": "I confirm that I am at least 18 years old",
+      "disclaimer": "We use your information to provide and improve our services. Your data is handled securely.🔒 Your information is encrypted and securely stored"
     },
     "forgot": {
+      "backToLogin": "Back to Login",
+      "backToHome": "Back to home",
       "title": "Reset Password",
       "subtitle": "Enter your email and we'll send you a link to reset your password",
       "email": "Email Address",
-      "button": "Send Reset Link",
+      "button": "Send Reset Link to Email",
       "sending": "Sending...",
       "success": {
         "title": "Check Your Email",
         "message": "We've sent a password reset link to"
-      }
+      },
+      "disclaimer": "We will only use your email to send password reset instructions.🔒 Reset links are time-limited and securely generated.If an account exists with this email, you will receive a password reset link."
+    },
+    "reset": {
+      "title": "Create New Password",
+      "subtitle": "Choose a strong password to secure your account",
+      "success": {
+        "title": "Password Reset Successful 🎉",
+        "subtitle": "You can now log in with your new password",
+        "button": "Go to Login"
+      },
+      "passwordLabel": "New Password",
+      "passwordPlaceholder": "Enter new Password",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm new password",
+      "reseting": "Resetting...",
+      "button": "Reset Password"
+    },
+    "verify": {
+      "title": "Verify Your Email",
+      "subtitle": "Enter the verification code sent to your email",
+      "digit": "Enter 6-digit code",
+      "code": "Verification Code",
+      "button": "Verify code",
+      "verifying": "Verifying..."
     }
   },
   "dashboard": {
+    "back": "Back",
     "title": "My Documents",
     "subtitle": "View and manage all your analyzed documents",
+    "logout": "Logout",
     "uploadNew": "Upload New",
     "empty": {
       "title": "No documents yet",
       "subtitle": "Upload your first document to get started with AI analysis"
     },
+    "risk": "Risk Score",
+    "search": "Search documents...",
     "status": {
-      "pending": "Pending",
-      "analyzing": "Analyzing",
-      "analyzed": "Analyzed",
+      "uploaded": "Uploaded",
+      "ocr_pending": "OCR Processing",
+      "ocr_done": "OCR Done",
+      "ai_processing": "AI Processing",
+      "ai_done": "Completed",
       "failed": "Failed"
     },
     "viewResult": "View Result",
@@ -243,6 +326,7 @@
     }
   },
   "plans": {
+    "back":"Back",
     "title": "Choose Your Plan",
     "subtitle": "Select the perfect plan for your document analysis needs",
     "billing": {
@@ -257,10 +341,10 @@
       "period": "/month",
       "description": "Perfect for trying out our service",
       "features": [
-        "3 documents per month",
-        "Basic analysis",
-        "Standard support",
-        "7-day history"
+        "1 document per month",
+        "Essential AI summary",
+        "Email support",
+        "7-day document history"
       ],
       "cta": "Get Started"
     },
@@ -271,11 +355,11 @@
       "description": "For individuals who need regular analysis",
       "features": [
         "25 documents per month",
-        "Advanced analysis",
-        "Priority support",
-        "30-day history",
-        "Download reports",
-        "No watermarks"
+        "Detailed clause-by-clause AI-based analysis",
+        "Risk highlights & general insights",
+        "Priority email support",
+        "30-day document history",
+        "Downloadable PDF reports"
       ],
       "cta": "Choose Basic"
     },
@@ -285,19 +369,56 @@
       "period": "/month",
       "description": "For businesses and power users",
       "features": [
-        "Unlimited documents",
-        "Advanced AI analysis",
-        "24/7 Priority support",
-        "Unlimited history",
+        "Up to 200 documents per month",
+        "Enhanced AI-powered analysis",
+        "Priority support",
+        "Unlimited document history",
         "Download & share reports",
-        "API access",
-        "Custom templates",
-        "Team collaboration"
+        "Early access to new features"
       ],
       "cta": "Choose Premium"
     },
     "currentPlan": "Current Plan",
-    "upgrade": "Upgrade"
+    "choosePlan":"Choose Plan",
+    "upgrade": "Upgrade",
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "Can I cancel anytime?",
+          "a": "Yes. You can cancel your subscription at any time from your dashboard. Your plan will remain active until the end of your current billing period."
+        },
+        {
+          "q": "Can I upgrade or downgrade my plan?",
+          "a": "Yes. You can change your plan anytime. Upgrades take effect immediately, and pricing adjustments are applied based on your billing cycle."
+        },
+        {
+          "q": "Do you offer refunds?",
+          "a": "Subscription payments are generally non-refundable. In case of technical issues, our support team may review your request at its discretion."
+        },
+        {
+          "q": "What payment methods do you accept?",
+          "a": "We support UPI, credit/debit cards, net banking, and major digital wallets. Payments are processed securely through trusted third-party payment providers."
+        },
+        {
+          "q": "Is there a usage limit?",
+          "a": "Each plan includes document limits as specified above. Fair usage policies apply to prevent misuse and ensure service quality."
+        },
+        {
+          "q": "How accurate is the AI analysis?",
+          "a": "The analysis is AI-generated and intended for general understanding. It may not be 100% accurate and could miss certain details. Always verify important information with a qualified professional."
+        },
+        {
+          "q": "Can I rely on this before signing a contract?",
+          "a": "This tool is designed to help you understand documents better, but it should not be relied upon as a substitute for professional legal advice. You are responsible for any decisions you make."
+        },
+        {
+          "q": "Is this legal advice?",
+          "a": "No. Agreement Checker AI provides informational insights only and does not constitute legal advice. Always consult a qualified lawyer before making any legal decisions."
+        }
+      ]
+    },
+    "disclaimer": "Plans renew automatically. You can cancel anytime from your dashboard.Payments are generally non-refundable.  Fair usage policies apply.  This service provides informational insights only and does not constitute legal advice."
   },
   "payment": {
     "select": {
@@ -354,10 +475,336 @@
       "change": "Try Different Payment Method",
       "support": "Contact Support",
       "message": "Don't worry, your card was not charged. Please try again or contact support if the issue persists."
+    },
+    "secure": "All payments are secured and encrypted",
+    "taxNote": "GST included as per applicable laws"
+  },
+  "contact": {
+    "back": "Back to Home",
+    "title": "Contact Us",
+    "subtitle": "We're here to help you with questions related to our platform and services.",
+    "disclaimer":"⚠️ Support is limited to product-related assistance and does not include legal advice.",
+    "email": "Email support",
+    "phone": "Phone support",
+    "address": "Office Address",
+    "heading": "Send us a message",
+    "nameLabel": "Name",
+    "emailLabel": "Email Address",
+    "subjectLabel": "Subject",
+    "messageLabel": "Message",
+    "messageSent": "Message sent successfully!",
+    "sending": "Sending...",
+    "sendButton": "Send Message",
+    "hours": "Business Hours",
+    "info": "We usually respond within 24 business hours."
+  },
+  "about": {
+    "title": "Making Agreements Simple, Clear & Easy to Understand",
+    "subtitle": "Agreement Checker AI helps you understand complex legal documents before you sign them — clearly, quickly, and with better awareness. This tool is designed for informational purposes only and does not replace professional legal advice.",
+    "button": "Upload & Analyze Document",
+    "disclaimer":"⚠️ This tool provides informational insights only and is not a substitute for legal advice.",
+    "vision": {
+      "title": "Our Vision",
+      "desc1": "Our vision is to help everyone — not just lawyers — better understand agreements before signing them. We believe no one should feel confused, pressured, or unaware of potential risks hidden inside legal documents.",
+      "desc2": "Using AI, we simplify complex clauses into plain language so you can clearly understand your agreements and make more informed choices.",
+      "desc3":"We focus on awareness and clarity, not replacing professional legal advice."
+    },
+    "exits": {
+      "title": "Why Agreement Checker AI Exists",
+      "subtitle": "Every day, people sign loan papers, rental agreements, job offers, and contracts without fully understanding them. This can sometimes lead to hidden penalties, unclear clauses, or unexpected financial risks.",
+      "arr": [
+        {
+          "head": "Help Users Stay Aware",
+          "desc": "Highlight potential risks, penalties, and red flags"
+        },
+        {
+          "head": "Simplify Complex Legal Language",
+          "desc": "Convert complex clauses into easy-to-understand explanations."
+        },
+        {
+          "head": "Accessible for Everyone",
+          "desc": "No legal background required. Designed for general understanding only."
+        }
+      ]
+    },
+    "mission": {
+      "title": "Our Mission",
+      "desc1": "Our mission is simple: Transparency before trust.",
+      "desc2": "Agreement Checker AI is built using modern AI technology to simplify complex agreements.We do not provide legal advice. This platform is designed for informational purposes only.",
+      "desc3": "We focus on providing awareness, clarity, and better understanding before you make decisions."
+    },
+    "sign": {
+      "title": "Don’t sign blindly. Understand first.",
+      "subtitle": "Upload your agreement and better understand key points and potential risks.",
+      "button": "Upload & Analyze Agreement"
+    },
+    "disclaimer2": "This tool provides informational insights only and is not a substitute for legal advice."
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "⚠️ The information provided on this page is for general informational purposes only and does not constitute legal advice.",
+    "faqs": [
+      {
+        "q": "Is Agreement Checker AI free to use?",
+        "a": "Basic document analysis is free. Additional features or limits may be introduced in the future."
+      },
+      {
+        "q": "Is this legal advice?",
+        "a": "No. This tool provides informational insights only. Always consult a qualified lawyer for legal advice."
+      },
+      {
+        "q": "Are my documents safe?",
+        "a": "Uploaded documents are processed securely and are not shared with third parties, except as required to provide the service or comply with legal obligations."
+      },
+      {
+        "q": "What file formats are supported?",
+        "a": "PDF, JPG, PNG, and other image formats are supported."
+      },
+      {
+        "q": "How accurate is the AI analysis?",
+        "a": "The AI provides useful insights for awareness purposes, but results may not always be complete or accurate and should be reviewed carefully."
+      },
+      {
+        "q": "Do I need to sign up?",
+        "a": "No signup is required for basic usage."
+      }
+    ]
+  },
+  "help": {
+    "back": "Back",
+    "title": "Help Center",
+    "subtitle": "Find answers to common questions and learn how to use our platform effectively. This content is for informational purposes only.",
+    "search": "Search for help...",
+    "disclaimer":"⚠️ Help content is for general guidance only and does not constitute legal advice.",
+    "categories": {
+      "title": "Help Categories",
+      "items": [
+        "Getting Started",
+        "Security & Privacy",
+        "Billing & Payments",
+        "Account & Profile"
+      ]
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle":"⚠️ The information provided here is for general guidance only and does not constitute legal advice.",
+      "faqs": [
+        {
+          "question": "How do I upload a document?",
+          "answer": "You can upload a document from the dashboard by clicking on the Upload button and selecting a file."
+        },
+        {
+          "question": "Which file formats are supported?",
+          "answer": "We support PDF, JPG, JPEG, PNG, and WEBP formats."
+        },
+        {
+          "question": "How long does document processing take?",
+          "answer": "Most documents are processed within a few minutes, depending on file size and quality."
+        },
+        {
+          "question": "Is my data secure?",
+          "answer": "Most documents are processed within a few minutes, depending on file size and quality."
+        },
+        {
+          "question": "How does billing work?",
+          "answer": "Billing is based on your selected plan. Please refer to our Terms of Service for complete details."
+        },
+        {
+          "question": "Can I delete my account?",
+          "answer": "Yes, you can delete your account from the account settings page."
+        }
+      ]
+    },
+    "support": {
+      "title": "Still need help?",
+      "subtitle": "If you couldn't find what you were looking for, feel free to contact us.",
+      "button": "Contact Support"
     }
   },
+  "terms": {
+    "back": "Back to Home",
+    "title": "Terms of Service",
+    "lastUpdated": "Last updated: January 2024",
+    "heading1": "1. Acceptance of Terms",
+    "desc1": "By accessing and using Agreement Checker AI, you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree to these terms, please do not use our service.",
+    "heading2": "2. Service Description",
+    "desc2": "Agreement Checker AI is an informational tool that analyzes documents and provides summaries to help users understand their content. The service does not provide legal advice and should not be used as a substitute for professional legal counsel.",
+    "heading3": "3. User Responsibilities",
+    "desc3": "You agree to:",
+    "points3": [
+      "Provide accurate information when using our service",
+      "Do not upload documents containing illegal content",
+      "Do not misuse or attempt to manipulate our service",
+      "Do not use our service for any illegal purposes"
+    ],
+    "heading4": "4. Disclaimer of Legal Advice",
+    "desc4": "Agreement Checker AI does not provide legal advice. All analysis and summaries are for informational purposes only. For legal matters, you should consult a qualified attorney.",
+    "heading5": "5. Limitation of Liability",
+    "desc5": "Agreement Checker AI and its operators shall not be liable for any decisions made based on the analysis provided. Users are solely responsible for their decisions regarding documents and agreements.",
+    "heading6": "6. Service Availability",
+    "desc6": "We strive to maintain service availability but do not guarantee uninterrupted access. We reserve the right to modify or discontinue the service at any time.",
+    "heading7": "7. Changes to Terms",
+    "desc7": "We reserve the right to modify these terms at any time. Continued use of the service after changes constitutes acceptance of the modified terms.",
+    "heading8":"8. Governing Law",
+    "desc8":"These terms shall be governed and interpreted in accordance with the laws of India. Any disputes shall be subject to the jurisdiction of courts located in [Your City].",
+    "heading9":"9. Account Termination ",
+    "desc9":"We reserve the right to suspend or terminate your account at any time if you violate these terms or misuse our service.",
+    "heading10":"10. Payments and Subscriptions",
+    "desc10":"Paid plans are billed on a recurring basis as selected (monthly or annually). Payments are non-refundable unless required by law. You may cancel your subscription at any time from your account settings.",
+    "heading11":"11. Intellectual Property",
+    "desc11":"All content, branding, and technology used in Agreement Checker AI are the property of the company. You may not copy, reproduce, or misuse any part of the service without permission.",
+    "heading12":"12. Data Usage",
+    "desc12":"By using our service, you agree that your uploaded documents may be processed for analysis purposes in accordance with our Privacy Policy.",
+    "heading13": "13. Contact",
+    "desc13": "If you have questions about these Terms of Service, please contact us through our support channels."
+  },
+  "privacy": {
+    "back": "Back to Home",
+    "title": "Privacy Policy",
+    "lastUpdated": "Last updated: January 2024",
+    "heading1": "1. Information We Collect",
+    "desc1": "We collect the following types of information:",
+    "points1": [
+      "Account information (email address)",
+      "Uploaded documents for analysis purposes",
+      "Usage data and analytics",
+      "Technical information (IP address, browser type)"
+    ],
+    "heading2": "2. How We Use Your Information",
+    "desc2": "Your information is used to:",
+    "points2": [
+      "Provide document analysis services",
+      "Maintain and improve our service",
+      "Communicate with you about your account",
+      "Ensure service security and prevent fraud"
+    ],
+    "heading3": "3. Data Storage and Security",
+    "desc3": "We store your data securely using industry-standard encryption and security practices. Your uploaded documents are processed and stored only as necessary. We implement appropriate technical and organizational measures to protect your personal information.",
+    "heading4": "4. Data Sharing",
+    "desc4": "We do not sell your personal information. We may share your information only in the following circumstances:",
+    "points4": [
+      "With your explicit consent",
+      "To comply with legal obligations",
+      "To protect our rights and property",
+      "With service providers who assist in operating our service"
+    ],
+    "heading5": "5. Your Rights",
+    "desc5": "You have the right to:",
+    "points5": [
+      "Access your personal information",
+      "Correct inaccurate information",
+      "Delete your account and associated data",
+      "Object to processing of your information",
+      "Export your data"
+    ],
+    "heading6": "6. Document Retention",
+    "desc6": "Uploaded documents and analysis results are retained until you choose to delete them or close your account. You can delete individual documents at any time from your dashboard.",
+    "heading7": "7. Cookies and Tracking",
+    "desc7": "We use cookies and similar technologies to improve your experience, analyze usage, and maintain session security. You can control cookie preferences through your browser settings.",
+    "heading8": "8. Children's Privacy",
+    "desc8": "Our service is not intended for users under 18 years of age. We do not knowingly collect information from children.",
+    "heading9": "9. Changes to Privacy Policy",
+    "desc9": "We may update this Privacy Policy from time to time. We will notify you of significant changes by email or through our platform.",
+    "heading10":"10. Legal Basis for Processing  ",
+    "desc10":"We process your personal data based on your consent, the necessity to provide our services, and our legitimate interests in improving our platform.",
+    "heading11":"11. Third-Party Services  ",
+    "desc11":"We may use trusted third-party services (such as hosting providers, analytics tools, and payment processors) to operate our platform. These providers process data only as necessary to perform their services and are obligated to protect your information.",
+    "heading12": "12. Contact Us",
+    "desc12": "If you have any questions about this Privacy Policy, please contact us at support@yourdomain.com."
+  },
+  "disclaimer": {
+    "back": "Back to Home",
+    "noticeTitle": "Important Notice",
+    "noticeText": "Please read this disclaimer carefully before using Agreement Checker AI. This service provides informational analysis only and is not a substitute for professional legal advice.",
+    "title": "Disclaimer",
+    "lastUpdated": "Last updated: January 2024",
+    "sections": [
+      {
+        "title": "Not Legal Advice",
+        "content": "Agreement Checker AI is an informational tool only. The analysis, summaries, and recommendations provided by our service do not constitute legal advice. We are not a law firm and do not provide legal services. You should NOT rely on our analysis as a substitute for professional legal counsel."
+      },
+      {
+        "title": "For Awareness Purposes Only",
+        "content": "Our service is designed to help you understand documents better by highlighting potential areas of concern in simple language. The analysis is meant to raise awareness and should not be considered comprehensive legal review."
+      },
+      {
+        "title": "Consult a Lawyer",
+        "content": "For any legal matters, including but not limited to signing contracts, loan agreements, rental agreements, or employment offers, you should consult a qualified lawyer who is licensed to practice in your jurisdiction. Legal matters are complex and require professional expertise."
+      },
+      {
+        "title": "No Guarantee of Accuracy",
+        "content": "While we strive to provide accurate analysis, we do not guarantee the completeness, accuracy, or reliability of any analysis provided. AI technology has limitations and may miss important details or misinterpret certain clauses."
+      },
+      {
+        "title": "Your Responsibility",
+        "content": "You are solely responsible for any decisions you make regarding documents and agreements. Agreement Checker AI and its operators are not responsible for any consequences arising from your use of our analysis or your decision to sign or not sign any document."
+      },
+      {
+        "title": "Limitation of Liability",
+        "content": "To the maximum extent permitted by law, Agreement Checker AI and its operators shall not be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of our service or reliance on our analysis."
+      },
+      {
+        "title": "Service Limitations",
+        "points": [
+          "Analysis is automated and may not catch all important details",
+          "Context and specific circumstances are not fully considered",
+          "Local laws and regulations are not specifically analyzed",
+          "Complex legal terminology may be simplified",
+          "Industry-specific terms may be misinterpreted"
+        ]
+      },
+      {
+        "title": "No Attorney-Client Relationship",
+        "content": "Use of Agreement Checker AI does not create an attorney-client relationship. We are not your lawyers and you are not our client. Any information you provide or receive is not privileged or confidential in a legal sense."
+      },
+      {
+        "title": "Jurisdictional Limitations",
+        "content": "Laws vary significantly by jurisdiction. Our analysis does not take into account specific laws applicable to your location. What may be standard in one jurisdiction may be unusual or unenforceable in another."
+      },
+      {
+        "title": "Use at Your Own Risk",
+        "content": "You acknowledge that you use Agreement Checker AI at your own risk. By using our service, you agree that you understand these limitations and will not hold us liable for any outcomes resulting from your use of our analysis."
+      }
+    ],
+    "questionsTitle": "Questions?",
+    "questionsText": "If you have questions about this disclaimer or need clarification about our service, please contact us through our support channels before using the service."
+  },
+  "works": {
+    "title": "How Agreement Checker AI Works",
+    "subtitle": "From upload to clear insights — understand your agreement in just a few simple steps.",
+    "steps": {
+      "step1": {
+        "title": "Step 1: Upload Your Document",
+        "content": "Upload your agreement as a PDF or image file. Supported documents include loan agreements, rental contracts, and job offer letters."
+      },
+      "step2": {
+        "title": "Step 2: OCR Text Extraction",
+        "content": "Our OCR engine scans the document and accurately extracts readable text, even from scanned PDFs or images."
+      },
+      "step3": {
+        "title": "Step 3: AI Analysis",
+        "content": "AI analyzes clauses, identifies risks, penalties, and key terms in your agreement."
+      },
+      "step4": {
+        "title": "Step 4: Get Clear Insights",
+        "content": "Receive a clear, easy-to-understand summary of your agreement with actionable insights."
+      }
+    },
+    "cta": {
+      "title": "See it in action",
+      "subtitle": "Upload your document and understand it before signing",
+      "button": "Upload document"
+    }
+  },
+  "error404": {
+    "title": "Page not found",
+    "subtitle": "Sorry, the page you are looking for doesn't exist or has been moved.",
+    "home": "Go to Home",
+    "back": "Go Back"
+  },
   "footer": {
-    "tagline": "Agreement Checker AI helps you understand agreements in simple language by extracting the most important points. This tool is for informational purposes only.",
+    "tagline": "Agreement Checker AI helps you understand agreements in simple language by highlighting key points. This tool provides informational insights only and does not constitute legal advice.",
+    "tagline2": "For legal matters, always consult a qualified lawyer. AI-generated analysis may not be 100% accurate.",
     "product": "Product",
     "legal": "Legal",
     "support": "Support",
@@ -366,6 +813,8 @@
     "disclaimer": "Disclaimer",
     "help": "Help Center",
     "contact": "Contact Us",
+    "operated": "Operated by",
+    "contactInfo": "Contact:",
     "copyright": "© 2024 Agreement Checker AI. All rights reserved."
   }
 }

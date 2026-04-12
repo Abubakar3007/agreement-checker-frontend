@@ -4,16 +4,19 @@ import { FileCheck, Mail, Lock, Users, Eye, EyeOff } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { useAuth } from "../context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 export const SignupPage = () => {
+  const { t } = useTranslation();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [acceptAge, setAcceptAge] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [isToggle, setIsToggle] = useState(false);
+  const [isToggle, setIsToggle] = useState(true);
 
   const navigate = useNavigate();
   const { register } = useAuth();
@@ -67,17 +70,11 @@ export const SignupPage = () => {
     <div className="flex items-center justify-center min-h-screen px-4 py-12 bg-gradient-to-b from-blue-50 to-white">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <Link to="/" className="inline-flex items-center mb-6 space-x-2">
-            <FileCheck className="w-10 h-10 text-blue-600" />
-            <span className="text-2xl font-bold text-gray-900">
-              Agreement Checker AI
-            </span>
-          </Link>
           <h1 className="mb-2 text-3xl font-bold text-gray-900">
-            Create Account
+            {t('auth.signup.title')}
           </h1>
           <p className="text-gray-600">
-            Start analyzing your documents today
+            {t('auth.signup.subtitle')}
           </p>
         </div>
 
@@ -92,7 +89,7 @@ export const SignupPage = () => {
             {/* Name */}
             <div>
               <label className="block mb-2 text-sm font-medium text-gray-700">
-                Full Name
+                {t('auth.signup.name')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -103,7 +100,7 @@ export const SignupPage = () => {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className="block w-full py-2 pl-10 pr-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Your Full Name"
+                  placeholder={t('auth.signup.namePlaceholder')}
                 />
               </div>
             </div>
@@ -111,7 +108,7 @@ export const SignupPage = () => {
             {/* Email */}
             <div>
               <label className="block mb-2 text-sm font-medium text-gray-700">
-                Email Address
+                {t('auth.signup.email')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -130,7 +127,7 @@ export const SignupPage = () => {
             {/* Password */}
             <div>
               <label className="block mb-2 text-sm font-medium text-gray-700">
-                Password
+                {t('auth.signup.password')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -151,14 +148,14 @@ export const SignupPage = () => {
                 </button>
               </div>
               <p className="mt-1 text-xs text-gray-500">
-                At least 6 characters
+                {t('auth.signup.passwordHint')}
               </p>
             </div>
 
             {/* Confirm Password */}
             <div>
               <label className="block mb-2 text-sm font-medium text-gray-700">
-                Confirm Password
+                {t('auth.signup.confirmPassword')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -175,48 +172,66 @@ export const SignupPage = () => {
             </div>
 
             {/* Terms */}
-            <div className="flex items-start">
-              <input
-                type="checkbox"
-                checked={acceptTerms}
-                onChange={(e) => setAcceptTerms(e.target.checked)}
-                className="w-4 h-4 mt-1 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
-              />
-              <label className="block ml-2 text-sm text-gray-700">
-                I accept the{" "}
-                <Link to="/terms" className="text-blue-600 hover:underline">
-                  Terms of Service
-                </Link>{" "}
-                and{" "}
-                <Link to="/privacy" className="text-blue-600 hover:underline">
-                  Privacy Policy
-                </Link>
-              </label>
+            <div>
+              <div className="flex items-center mb-3">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  checked={acceptTerms}
+                  onChange={(e) => setAcceptTerms(e.target.checked)}
+                  className="w-4 h-4 mt-1 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                />
+                <label htmlFor="terms" className="block ml-2 text-sm text-gray-700 cursor-pointer">
+                  {t('auth.signup.terms')}{" "}
+                  <Link to="/terms" className="text-blue-600 hover:underline">
+                    {t('terms.title')}
+                  </Link>{" "}
+                  {t('auth.signup.and')}{" "}
+                  <Link to="/privacy" className="text-blue-600 hover:underline">
+                    {t('privacy.title')}
+                  </Link>
+                </label>
+              </div>
+
+              <div className="flex items-center">
+                <input
+                  type="checkbox"
+                  id="age"
+                  checked={acceptAge}
+                  onChange={(e) => setAcceptAge(e.target.checked)}
+                  className="w-4 h-4 mt-1 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                />
+                <label htmlFor="age" className="block ml-2 text-sm text-gray-700 cursor-pointer">
+                  {t('auth.signup.age')}
+                </label>
+              </div>
             </div>
 
             <Button type="submit" size="lg" fullWidth disabled={loading}>
-              {loading ? "Creating account..." : "Create Account"}
+              {loading ? t('auth.signup.creating') : t('auth.signup.button')}
             </Button>
           </form>
 
           <div className="mt-6 text-center">
             <p className="text-sm text-gray-600">
-              Already have an account?{" "}
+              {t('auth.signup.hasAccount')}{" "}
               <Link
                 to="/login"
                 className="font-medium text-blue-600 hover:underline"
               >
-                Sign in
+                {t('auth.signup.signIn')}
               </Link>
             </p>
           </div>
         </Card>
 
         <div className="mt-6 text-center">
-          <Link to="/" className="text-sm text-gray-600 hover:text-gray-900">
-            Back to Home
+          <Link to="/" className="text-sm text-blue-600 hover:text-blue-800 underline">
+            {t('auth.forgot.backToHome')}
           </Link>
         </div>
+
+        <p className="text-xs text-gray-600 mt-4 text-center leading-5">{t('auth.signup.disclaimer')}</p>
       </div>
     </div>
   );

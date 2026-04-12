@@ -3,9 +3,7 @@ import { Button } from "@/components/ui/Button";
 // import { toast } from "sonner";
 
 export default function PaymentPage({ plan }) {
-
     const [loading, setLoading] = useState(false); // loading state
-
     // handle payment
     const handlePayment = async () => {
         setLoading(true); // set loading state

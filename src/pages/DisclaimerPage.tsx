@@ -1,18 +1,20 @@
 import { Link } from "react-router-dom";
-import { FileCheck, ArrowLeft, AlertTriangle } from "lucide-react";
+import {ArrowLeft, AlertTriangle } from "lucide-react";
 import { Card } from "../components/ui/Card";
+import { useTranslation } from "react-i18next";
 
 export const DisclaimerPage = () => {
+  const { t } = useTranslation();
+  const points = t('disclaimer.sections.6.points', { returnObjects: true }) as string[];
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-
       <div className="max-w-4xl px-4 py-12 mx-auto sm:px-6 lg:px-8">
         <Link
           to="/"
           className="inline-flex items-center mb-6 text-blue-600 hover:text-blue-700"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Home
+          {t('disclaimer.back')}
         </Link>
 
         <div className="p-6 mb-6 border-2 border-yellow-300 bg-yellow-50 rounded-xl">
@@ -20,12 +22,10 @@ export const DisclaimerPage = () => {
             <AlertTriangle className="flex-shrink-0 w-8 h-8 text-yellow-600" />
             <div>
               <h2 className="mb-2 text-xl font-bold text-gray-900">
-                Important Notice
+                {t('disclaimer.noticeTitle')}
               </h2>
               <p className="text-gray-700">
-                Please read this disclaimer carefully before using Agreement
-                Checker AI. This service provides informational analysis only and
-                is not a substitute for professional legal advice.
+                {t('disclaimer.noticeText')}
               </p>
             </div>
           </div>
@@ -33,158 +33,113 @@ export const DisclaimerPage = () => {
 
         <Card>
           <h1 className="mb-6 text-3xl font-bold text-gray-900">
-            Disclaimer
+            {t('disclaimer.title')}
           </h1>
           <p className="mb-8 text-sm text-gray-500">
-            Last updated: January 2024
+            {t('disclaimer.lastUpdated')}
           </p>
 
           <div className="space-y-6 prose prose-blue max-w-none">
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                Not Legal Advice
+                {t('disclaimer.sections.0.title')}
               </h2>
               <p className="text-gray-700">
-                Agreement Checker AI is an informational tool only. The analysis,
-                summaries, and recommendations provided by our service do not
-                constitute legal advice. We are not a law firm and do not provide
-                legal services. You should not rely on our analysis as a
-                substitute for professional legal counsel.
+                {t('disclaimer.sections.0.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                For Awareness Purposes Only
+                {t('disclaimer.sections.1.title')}
               </h2>
               <p className="text-gray-700">
-                Our service is designed to help you understand documents better
-                by highlighting potential areas of concern in simple language.
-                The analysis is meant to raise awareness and should not be
-                considered comprehensive legal review.
+                {t('disclaimer.sections.1.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                Consult a Lawyer
+                {t('disclaimer.sections.2.title')}
               </h2>
               <p className="text-gray-700">
-                For any legal matters, including but not limited to signing
-                contracts, loan agreements, rental agreements, or employment
-                offers, you should consult a qualified lawyer who is licensed to
-                practice in your jurisdiction. Legal matters are complex and
-                require professional expertise.
+                {t('disclaimer.sections.2.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                No Guarantee of Accuracy
+                {t('disclaimer.sections.3.title')}
               </h2>
               <p className="text-gray-700">
-                While we strive to provide accurate analysis, we do not guarantee
-                the completeness, accuracy, or reliability of any analysis
-                provided. AI technology has limitations and may miss important
-                details or misinterpret certain clauses.
+                {t('disclaimer.sections.3.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                Your Responsibility
+                {t('disclaimer.sections.4.title')}
               </h2>
               <p className="text-gray-700">
-                You are solely responsible for any decisions you make regarding
-                documents and agreements. Agreement Checker AI and its operators
-                are not responsible for any consequences arising from your use
-                of our analysis or your decision to sign or not sign any
-                document.
+                {t('disclaimer.sections.4.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                Limitation of Liability
+                {t('disclaimer.sections.5.title')}
               </h2>
               <p className="text-gray-700">
-                To the maximum extent permitted by law, Agreement Checker AI and
-                its operators shall not be liable for any direct, indirect,
-                incidental, consequential, or punitive damages arising from
-                your use of our service or reliance on our analysis.
+                {t('disclaimer.sections.5.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                Service Limitations
+                {t('disclaimer.sections.6.title')}
               </h2>
-              <p className="mb-2 text-gray-700">
-                Our service has the following limitations:
-              </p>
               <ul className="pl-6 space-y-2 text-gray-700 list-disc">
-                <li>
-                  Analysis is automated and may not catch all important details
-                </li>
-                <li>
-                  Context and specific circumstances are not fully considered
-                </li>
-                <li>
-                  Local laws and regulations are not specifically analyzed
-                </li>
-                <li>
-                  Complex legal terminology may be simplified
-                </li>
-                <li>
-                  Industry-specific terms may be misinterpreted
-                </li>
+                {
+                  points.map((point, index) => (
+                    <li key={index}>{point}</li>
+                  ))
+                }
               </ul>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                No Attorney-Client Relationship
+                {t('disclaimer.sections.7.title')}
               </h2>
               <p className="text-gray-700">
-                Use of Agreement Checker AI does not create an attorney-client
-                relationship. We are not your lawyers and you are not our
-                clients. Any information you provide or analysis you receive is
-                not privileged or confidential in a legal sense.
+                {t('disclaimer.sections.7.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                Jurisdictional Limitations
+                {t('disclaimer.sections.8.title')}
               </h2>
               <p className="text-gray-700">
-                Laws vary significantly by jurisdiction. Our analysis does not
-                take into account specific laws applicable to your location or
-                situation. What may be standard in one jurisdiction may be
-                unusual or unenforceable in another.
+                {t('disclaimer.sections.8.content')}
               </p>
             </section>
 
             <section>
               <h2 className="mb-3 text-xl font-semibold text-gray-900">
-                Use at Your Own Risk
+                {t('disclaimer.sections.9.title')}
               </h2>
               <p className="text-gray-700">
-                You acknowledge that you use Agreement Checker AI at your own
-                risk. By using our service, you agree that you understand these
-                limitations and will not hold us liable for any outcomes
-                resulting from your use of our analysis.
+                {t('disclaimer.sections.9.content')}
               </p>
             </section>
 
             <div className="p-6 mt-8 border-2 border-blue-200 rounded-lg bg-blue-50">
               <h3 className="mb-2 font-semibold text-gray-900">
-                Questions?
+                {t('disclaimer.questionsTitle')}
               </h3>
               <p className="text-gray-700">
-                If you have questions about this disclaimer or need clarification
-                about our service, please contact us through our support channels
-                before using the service.
+                {t('disclaimer.questionsText')}
               </p>
             </div>
           </div>

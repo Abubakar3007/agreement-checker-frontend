@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import type { DocumentStatus, Verdict } from '../../types';
+import { useTranslation } from 'react-i18next';
 
 interface BadgeProps {
   children: ReactNode;
@@ -18,21 +19,28 @@ export const Badge = ({ children, variant = 'info', className = '' }: BadgeProps
   };
 
   return (
-    <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border ${variantClasses[variant]} ${className}`}>
+    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${variantClasses[variant]} ${className}`}>
       {children}
     </span>
   );
 };
 
-export const StatusBadge = ({ status }: { status: DocumentStatus }) => {
-  const statusConfig: Record<DocumentStatus, { variant: BadgeProps['variant']; label: string }> = {
-    pending: { variant: 'pending', label: 'Pending' },
-    analyzing: { variant: 'info', label: 'Analyzing' },
-    analyzed: { variant: 'success', label: 'Analyzed' },
-    failed: { variant: 'danger', label: 'Failed' },
+export const StatusBadge = ({ status }: { status: string }) => {
+  const { t } = useTranslation();
+
+  const statusMap: Record<string, { variant: BadgeProps['variant']; label: string }> = {
+    uploaded: { variant: 'pending', label: t('dashboard.status.uploaded') },
+    ocr_pending: { variant: 'info', label: t('dashboard.status.ocr_pending') },
+    ocr_done: { variant: 'info', label: t('dashboard.status.ocr_done') },
+    ai_processing: { variant: 'warning', label: t('dashboard.status.ai_processing') },
+    ai_done: { variant: 'success', label: t('dashboard.status.ai_done') },
+    failed: { variant: 'danger', label: t('dashboard.status.failed') },
   };
 
-  const config = statusConfig[status];
+  const config = statusMap[status] || {
+    variant: 'info',
+    label: 'Unknown'
+  };
 
   return <Badge variant={config.variant}>{config.label}</Badge>;
 };
@@ -48,7 +56,7 @@ export const VerdictBadge = ({ verdict }: { verdict: Verdict }) => {
 
   return (
     <Badge variant={config.variant}>
-      <span className="mr-1">{config.icon}</span>
+      <span className="mr-1 font-semibold">{config.icon}</span>
       {verdict}
     </Badge>
   );

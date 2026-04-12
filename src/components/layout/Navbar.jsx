@@ -23,14 +23,14 @@ const Navbar = () => {
                     </Link>
 
                     <div className="flex items-center space-x-4">
-                        {/* <LanguageToggle /> */}
+                        <LanguageToggle />
                         <Link to="/plans">
                             <Button variant="ghost">{t('nav.plans')}</Button>
                         </Link>
                         {
                             user ? (
                                 <Link to="/dashboard">
-                                    <Button variant="ghost">Dashboard</Button>
+                                    <Button variant="ghost">{t('nav.dashboard')}</Button>
                                 </Link>) : (
                                 <Link to="/login">
                                     <Button variant="ghost">{t('nav.login')}</Button>

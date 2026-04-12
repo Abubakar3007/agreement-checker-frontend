@@ -3,9 +3,11 @@ import { Mail, Phone, MapPin, Send, ArrowLeft } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 // import { toast } from "sonner";
 
 export const ContactPage = () => {
+    const { t } = useTranslation();
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
 
@@ -15,7 +17,6 @@ export const ContactPage = () => {
         subject: "",
         message: "",
     });
-
 
     const handleSubmit = async (e) => {
 
@@ -55,16 +56,18 @@ export const ContactPage = () => {
                     className="inline-flex items-center mb-8 text-blue-600 hover:text-blue-700"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2" />
-                    Back
+                    <span>{t("contact.back")}</span>
                 </Link>
 
                 <div className="mb-12 text-center">
                     <h1 className="mb-4 text-4xl font-bold text-gray-900">
-                        Contact Us
+                        {t("contact.title")}
                     </h1>
                     <p className="max-w-3xl mx-auto text-xl text-gray-600">
-                        Have questions or need help? We’re here to support you.
+                        {t("contact.subtitle")}
                     </p>
+
+                    <p className="mt-3 text-sm text-gray-500">{t("contact.disclaimer")}</p>
                 </div>
 
                 <div className="grid gap-8 mb-12 lg:grid-cols-3">
@@ -73,7 +76,7 @@ export const ContactPage = () => {
                             <Mail className="w-8 h-8 text-blue-600" />
                         </div>
                         <h3 className="mb-2 text-lg font-semibold text-gray-900">
-                            Email Support
+                            {t("contact.email")}
                         </h3>
                         <a
                             href="mailto:support@agreementchecker.ai"
@@ -88,7 +91,7 @@ export const ContactPage = () => {
                             <Phone className="w-8 h-8 text-green-600" />
                         </div>
                         <h3 className="mb-2 text-lg font-semibold text-gray-900">
-                            Phone Support
+                            {t("contact.phone")}
                         </h3>
                         <a
                             href="tel:+911234567890"
@@ -103,7 +106,7 @@ export const ContactPage = () => {
                             <MapPin className="w-8 h-8 text-yellow-600" />
                         </div>
                         <h3 className="mb-2 text-lg font-semibold text-gray-900">
-                            Office Address
+                            {t("contact.address")}
                         </h3>
                         <p className="text-gray-600">
                             Mumbai, Maharashtra <br />
@@ -114,12 +117,12 @@ export const ContactPage = () => {
 
                 <Card className="max-w-3xl mx-auto">
                     <h2 className="mb-6 text-2xl font-bold text-gray-900">
-                        Send Us a Message
+                        {t("contact.heading")}
                     </h2>
 
                     {isSubmitted && (
                         <div className="p-4 mb-6 text-green-800 border border-green-200 rounded-lg bg-green-50">
-                            Your message has been sent successfully. We’ll get back to you soon.
+                            {t("contact.messageSent")}
                         </div>
                     )}
 
@@ -127,7 +130,7 @@ export const ContactPage = () => {
                         {["name", "email", "subject"].map((field) => (
                             <div key={field}>
                                 <label className="block mb-2 text-sm font-medium text-gray-700 capitalize">
-                                    {field === "email" ? "Email Address" : field}
+                                    {field === "email" ? t("contact.emailLabel") : t(`contact.${field}Label`)}
                                 </label>
                                 <input
                                     type={field === "email" ? "email" : "text"}
@@ -144,7 +147,7 @@ export const ContactPage = () => {
 
                         <div>
                             <label className="block mb-2 text-sm font-medium text-gray-700">
-                                Message
+                                {t("contact.messageLabel")}
                             </label>
                             <textarea
                                 rows={6}
@@ -162,12 +165,12 @@ export const ContactPage = () => {
                             {loading ? (
                                 <span className="flex items-center justify-center">
                                     <span className="mr-2 animate-spin">⏳</span>
-                                    Sending...
+                                    {t("contact.sending")}
                                 </span>
                             ) : (
                                 <span className="flex items-center justify-center">
                                     <Send className="w-5 h-5 mr-2" />
-                                    Send Message
+                                    {t("contact.sendButton")}
                                 </span>
                             )}
                         </Button>
@@ -175,12 +178,12 @@ export const ContactPage = () => {
                 </Card>
 
                 <div className="mt-12 text-center">
-                    <p className="mb-4 text-gray-600">Business Hours</p>
+                    <p className="mb-4 text-gray-600">{t("contact.hours")}</p>
                     <p className="font-medium text-gray-900">
                         Monday – Friday, 10:00 AM – 6:00 PM
                     </p>
                     <p className="mt-2 text-sm text-gray-500">
-                        We usually respond within 24 business hours.
+                        {t("contact.info")}
                     </p>
                 </div>
             </div>

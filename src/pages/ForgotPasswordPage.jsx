@@ -4,8 +4,10 @@ import { FileCheck, Mail, ArrowLeft } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { useAuth } from "../context/AuthContext";
+import { useTranslation } from "react-i18next";
 
 export const ForgotPasswordPage = () => {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -27,17 +29,12 @@ export const ForgotPasswordPage = () => {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen px-4 bg-gradient-to-b from-blue-50 to-white">
+    <div className="flex items-center justify-center py-20 px-4 bg-gradient-to-b from-blue-50 to-white">
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="mb-8 text-center">
-          <Link to="/" className="inline-flex items-center mb-6 space-x-2">
-            <FileCheck className="w-10 h-10 text-blue-600" />
-            <span className="text-2xl font-bold text-gray-900">Agreement Checker AI</span>
-          </Link>
-
-          <h1 className="mb-2 text-3xl font-bold text-gray-900">Reset Password</h1>
-          <p className="text-gray-600">Enter your email and we&apos;ll send you a link to reset your password</p>
+          <h1 className="mb-2 text-3xl font-bold text-gray-900">{t('auth.forgot.title')}</h1>
+          <p className="text-gray-600">{t('auth.forgot.subtitle')}</p>
         </div>
 
         <Card>
@@ -46,11 +43,11 @@ export const ForgotPasswordPage = () => {
               <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-green-100 rounded-full">
                 <Mail className="w-8 h-8 text-green-600" />
               </div>
-              <h2 className="mb-2 text-xl font-semibold text-gray-900">Check Your Email</h2>
-              <p className="mb-6 text-gray-600">We&apos;ve sent a password reset link to <strong>{email}</strong></p>
+              <h2 className="mb-2 text-xl font-semibold text-gray-900">{t('auth.forgot.success.title')}</h2>
+              <p className="mb-6 text-gray-600">{t('auth.forgot.success.message')} <strong>{email}</strong></p>
 
               <Link to="/login">
-                <Button variant="outline" fullWidth>Back to Login</Button>
+                <Button variant="outline" fullWidth>{t('auth.forgot.backToLogin')}</Button>
               </Link>
             </div>
           ) : (
@@ -63,7 +60,7 @@ export const ForgotPasswordPage = () => {
 
               {/* Email */}
               <div>
-                <label className="block mb-2 text-sm font-medium text-gray-700">Email Address</label>
+                <label className="block mb-2 text-sm font-medium text-gray-700">{t('auth.forgot.email')}</label>
                 <div className="relative">
                   {/* mail icon */}
                   <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -82,7 +79,7 @@ export const ForgotPasswordPage = () => {
               </div>
 
               <Button type="submit" size="lg" fullWidth disabled={loading}>
-                {loading ? "Sending..." : "Send Reset Link"}
+                {loading ? t('auth.forgot.sending') : t('auth.forgot.button')}
               </Button>
 
               <Link
@@ -90,17 +87,19 @@ export const ForgotPasswordPage = () => {
                 className="flex items-center justify-center text-sm text-blue-600 hover:underline"
               >
                 <ArrowLeft className="w-4 h-4 mr-1" />
-                Back to Login
+                {t('auth.forgot.backToLogin')}
               </Link>
             </form>
           )}
         </Card>
 
         <div className="mt-6 text-center">
-          <Link to="/" className="text-sm text-gray-600 hover:text-gray-900">
-            Back to Home
+          <Link to="/" className="text-sm text-blue-600 hover:text-blue-800 underline">
+            {t('auth.forgot.backToHome')}
           </Link>
         </div>
+
+        <p className="text-xs text-gray-500 text-center leading-5 mt-4">{t('auth.forgot.disclaimer')}</p>
       </div>
     </div>
   );
